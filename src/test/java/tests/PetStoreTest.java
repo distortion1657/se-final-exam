@@ -91,6 +91,16 @@ public class PetStoreTest
         assertEquals(sphynx.getPetStoreId(), removedItem.getPetStoreId(), "The cat items are identical");
     }
 
+    @Test
+    @DisplayName("Test method `addPetInventoryItem`")
+    public void addPetInventoryItemTest(){
+        int inventorySize = petStore.getPetsForSale().size() + 1;
+        Dog goodDog = new Dog(AnimalType.DOMESTIC, Skin.FUR, Gender.MALE, Breed.GERMAN_SHEPARD, new BigDecimal("200.00"));
+        petStore.addPetInventoryItem(goodDog);
+
+        assertEquals(inventorySize, petStore.getPetsForSale().size(), "Expected inventory does not match actual");
+    }
+
     /**
      * Limitations to test factory as it does not instantiate before all
      * @return list of {@link DynamicNode} that contains the test results
