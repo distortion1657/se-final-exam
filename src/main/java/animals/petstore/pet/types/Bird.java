@@ -9,7 +9,7 @@ import animals.petstore.pet.attributes.Skin;
 
 import java.math.BigDecimal;
 
-public class Bird extends Pet {
+public class Bird extends Pet implements PetImpl {
     private int numberOfLegs = 2;
     private Breed breed;
 
@@ -87,5 +87,29 @@ public class Bird extends Pet {
     public int getNumberOfLegs(){ return numberOfLegs;}
 
     public void setNumberOfLegs(int numberOfLegs){ this.numberOfLegs = numberOfLegs; }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Breed getBreed() {
+        return this.breed;
+    }
+
+    public AnimalType getAnimalType() {
+        return this.animalType;
+    }
+
+    @Override
+    public String toString()
+    {
+        return super.toString() +
+                "The bird is " +  super.animalType + "!\n" +
+                "The bird's breed is " + this.getBreed() + "!\n" +
+                this.birdHypoallergenic() + "!\n" +
+                this.speak() + "\n" +
+                this.numberOfLegs();
+    }
+
 
 }
