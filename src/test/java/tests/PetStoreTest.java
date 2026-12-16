@@ -166,16 +166,16 @@ public class PetStoreTest
     public Stream<DynamicNode> humminBirdSoldTest2() throws DuplicatePetStoreRecordException, PetNotFoundSaleException {
         int inventorySize = petStore.getPetsForSale().size() - 1;
 
-        Bird sphynx = new Bird(AnimalType.DOMESTIC, Skin.FEA, Gender.FEMALE, Breed.SPHYNX,
-                new BigDecimal("100.00"),2);
-        Bird removedItem = (Bird) petStore.soldPetItem(sphynx);
+        Bird hummingBird = new Bird(AnimalType.DOMESTIC, Skin.FEATHERS, Gender.FEMALE, Breed.HUMMING_BIRD,
+                new BigDecimal("100.00"),1);
+        Bird removedItem = (Bird) petStore.soldPetItem(hummingBird);
 
         // Validation
         List<DynamicNode> nodes = new ArrayList<>();
         List<DynamicTest> dynamicTests = Arrays.asList(
                 dynamicTest("Inventory Check Size Test ", () -> assertEquals(inventorySize,
                         petStore.getPetsForSale().size())),
-                dynamicTest("The cat objects match ", () -> assertEquals(sphynx.toString(),
+                dynamicTest("The cat objects match ", () -> assertEquals(hummingBird.toString(),
                         removedItem.toString()))
         );
         nodes.add(dynamicContainer("Bird Item 2 Test", dynamicTests));//dynamicNode("", dynamicContainers);
