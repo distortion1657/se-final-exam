@@ -132,6 +132,22 @@ public class PetStoreTest
         assertEquals(hummingBird.getPetStoreId(), removedItem.getPetStoreId(), "The bird items are identical");
     }
 
+    @Test
+    @DisplayName("Attempt to buy an animal that doesn't exist in the shop")
+    public void unavailableAnimalBoughtTest() throws DuplicatePetStoreRecordException, PetNotFoundSaleException{
+        int initialInventorySize = petStore.getPetsForSale().size();
+        Bird hummingBird = new Bird(AnimalType.DOMESTIC, Skin.FUR, Gender.MALE, Breed.HUMMING_BIRD,
+                new BigDecimal("100.00"),9);
+
+        Exception exception = assertThrows(DuplicatePetStoreRecordException.class, () ->
+                petStore.soldPetItem(hummingBird));
+
+        assertEquals("Duplicate Bird record store id [9]", exception.getMessage(),
+                "Cannot sell a non existent bird!");
+        assertEquals(initialInventorySize, petStore.getPetsForSale().size(),
+                "Inventory size should not change when sale fails");
+    }
+
 
     /**
      * Limitations to test factory as it does not instantiate before all
