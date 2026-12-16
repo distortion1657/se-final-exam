@@ -81,7 +81,7 @@ public class Bird extends Pet implements PetImpl {
     }
 
     private String numberOfLegs(){
-        return "Birds have " + numberOfLegs + "legs!";
+        return "Birds have " + numberOfLegs + " legs!";
     }
 
     public int getNumberOfLegs(){ return numberOfLegs;}
