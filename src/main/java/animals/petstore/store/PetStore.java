@@ -45,7 +45,10 @@ public class PetStore
                 new BigDecimal("50.00"), 2));
         this.addPetInventoryItem(new Cat(AnimalType.DOMESTIC, Skin.UNKNOWN, Gender.FEMALE, Breed.SPHYNX,
                 new BigDecimal("100.00"),2));
-
+        this.addPetInventoryItem(new Bird(AnimalType.DOMESTIC, Skin.FEATHERS, Gender.MALE, Breed.HAWK,
+                new BigDecimal("50.00"),4));
+        this.addPetInventoryItem(new Bird(AnimalType.DOMESTIC, Skin.FEATHERS, Gender.FEMALE, Breed.HUMMING_BIRD,
+                new BigDecimal("100.00"),1));
 
     }
 
@@ -95,7 +98,7 @@ public class PetStore
             Cat foundCat = this.identifySoldCatFromInventory((Cat) soldPet);
             this.removePetFromInventoryByPetId(PetType.CAT, soldPet.getPetStoreId());
             return foundCat;
-        } F
+        }
     }
     /**
      * Add item to the inventory list
@@ -122,6 +125,12 @@ public class PetStore
                 this.petsForSale = this.petsForSale.stream()
                         .filter(p -> ((p instanceof Cat)
                                 && (p.getPetStoreId() != petStoreId)))
+                        .collect(Collectors.toList());
+                break;
+            case BIRD:
+                this.petsForSale = this.petsForSale.stream()
+                        .filter(p -> ((p instanceof Bird)
+                                && (p.getPetStoreId() != petStoreId )))
                         .collect(Collectors.toList());
                 break;
             default: //remove the dog
