@@ -61,7 +61,7 @@ public class Dog extends Pet implements PetImpl {
 
     /**
      * Is the dog allergy friendly determined by skin type
-     * @return A message that tells if the cat is hypoallergenic
+     * @return A message that tells if the dog is hypoallergenic
      */
     public String dogHypoallergenic()
     {
