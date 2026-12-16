@@ -163,7 +163,7 @@ public class PetStoreTest
 
     @TestFactory
     @DisplayName("Sale of Humming Bird Remove Item Test2")
-    public Stream<DynamicNode> humminBirdSoldTest2() throws DuplicatePetStoreRecordException, PetNotFoundSaleException {
+    public Stream<DynamicNode> hummingBirdSoldTest2() throws DuplicatePetStoreRecordException, PetNotFoundSaleException {
         int inventorySize = petStore.getPetsForSale().size() - 1;
 
         Bird hummingBird = new Bird(AnimalType.DOMESTIC, Skin.FEATHERS, Gender.FEMALE, Breed.HUMMING_BIRD,
