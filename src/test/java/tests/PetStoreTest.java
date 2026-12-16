@@ -3,7 +3,9 @@ package tests;
 import animals.AnimalType;
 import animals.petstore.pet.attributes.Breed;
 import animals.petstore.pet.attributes.Gender;
+import animals.petstore.pet.attributes.PetType;
 import animals.petstore.pet.attributes.Skin;
+import animals.petstore.pet.types.Bird;
 import animals.petstore.pet.types.Cat;
 import animals.petstore.pet.types.Dog;
 import animals.petstore.store.DuplicatePetStoreRecordException;
@@ -39,7 +41,7 @@ public class PetStoreTest
     @DisplayName("Inventory Count Test")
     public void validateInventory()
     {
-        assertEquals(5, petStore.getPetsForSale().size(),"Inventory counts are off!");
+        assertEquals(7, petStore.getPetsForSale().size(),"Inventory counts are off!");
     }
 
     @Test
@@ -91,6 +93,7 @@ public class PetStoreTest
         assertEquals(sphynx.getPetStoreId(), removedItem.getPetStoreId(), "The cat items are identical");
     }
 
+//  New unit test
     @Test
     @DisplayName("Test method `addPetInventoryItem`")
     public void addPetInventoryItemTest(){
@@ -100,6 +103,35 @@ public class PetStoreTest
 
         assertEquals(inventorySize, petStore.getPetsForSale().size(), "Expected inventory does not match actual");
     }
+
+    @Test
+    @DisplayName("Sale of Hawk Remove Item Test")
+    public void hawkSoldTest() throws DuplicatePetStoreRecordException, PetNotFoundSaleException {
+        int inventorySize = petStore.getPetsForSale().size() - 1;
+
+        Bird hawk = new Bird(AnimalType.DOMESTIC, Skin.FEATHERS, Gender.MALE, Breed.HAWK,
+                new BigDecimal("50.00"),4);
+        Bird removedItem = (Bird) petStore.soldPetItem(hawk);
+
+        // Validation
+        assertEquals(inventorySize, petStore.getPetsForSale().size(), "Expected inventory does not match actual");
+        assertEquals(hawk.getPetStoreId(), removedItem.getPetStoreId(), "The bird items are identical");
+    }
+
+    @Test
+    @DisplayName("Sale of Humming Bird Remove Item Test")
+    public void hummingBirdSoldTest() throws DuplicatePetStoreRecordException, PetNotFoundSaleException {
+        int inventorySize = petStore.getPetsForSale().size() - 1;
+
+        Bird hummingBird = new Bird(AnimalType.DOMESTIC, Skin.FEATHERS, Gender.FEMALE, Breed.HUMMING_BIRD,
+                new BigDecimal("100.00"),1);
+        Bird removedItem = (Bird) petStore.soldPetItem(hummingBird);
+
+        // Validation
+        assertEquals(inventorySize, petStore.getPetsForSale().size(), "Expected inventory does not match actual");
+        assertEquals(hummingBird.getPetStoreId(), removedItem.getPetStoreId(), "The bird items are identical");
+    }
+
 
     /**
      * Limitations to test factory as it does not instantiate before all
@@ -125,6 +157,28 @@ public class PetStoreTest
                         removedItem.toString()))
                 );
         nodes.add(dynamicContainer("Cat Item 2 Test", dynamicTests));//dynamicNode("", dynamicContainers);
+
+        return nodes.stream();
+    }
+
+    @TestFactory
+    @DisplayName("Sale of Humming Bird Remove Item Test2")
+    public Stream<DynamicNode> humminBirdSoldTest2() throws DuplicatePetStoreRecordException, PetNotFoundSaleException {
+        int inventorySize = petStore.getPetsForSale().size() - 1;
+
+        Bird sphynx = new Bird(AnimalType.DOMESTIC, Skin.FEA, Gender.FEMALE, Breed.SPHYNX,
+                new BigDecimal("100.00"),2);
+        Bird removedItem = (Bird) petStore.soldPetItem(sphynx);
+
+        // Validation
+        List<DynamicNode> nodes = new ArrayList<>();
+        List<DynamicTest> dynamicTests = Arrays.asList(
+                dynamicTest("Inventory Check Size Test ", () -> assertEquals(inventorySize,
+                        petStore.getPetsForSale().size())),
+                dynamicTest("The cat objects match ", () -> assertEquals(sphynx.toString(),
+                        removedItem.toString()))
+        );
+        nodes.add(dynamicContainer("Bird Item 2 Test", dynamicTests));//dynamicNode("", dynamicContainers);
 
         return nodes.stream();
     }

@@ -29,14 +29,14 @@ public class BirdTests {
     @Test
     @Order(1)
     @DisplayName("Bird Speak Chirp Tests")
-    public void dogGoesWoffTest()
+    public void birdGoesChirp()
     {
-        assertEquals("The dog goes chirp! chirp!", actualBird.speak(), "I was expecting chirp! chirp! chirp!");
+        assertEquals("The bird goes chirp! chirp!", actualBird.speak(), "I was expecting chirp! chirp! chirp!");
     }
 
     @Test
     @Order(1)
-    @DisplayName("Bird Fur is it Hyperallergetic")
+    @DisplayName("Bird Feathers is it Hyperallergetic")
     public void birdHyperAllergeticTests()
     {
         assertEquals("The bird is not hyperallergetic!", actualBird.birdHypoallergenic(),

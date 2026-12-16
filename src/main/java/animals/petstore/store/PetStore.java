@@ -32,6 +32,7 @@ public class PetStore
 
     /**
      * Initialize the pet inventory list
+     * Changes: Added instances of Bird
      */
     public void init()
     {
@@ -76,6 +77,7 @@ public class PetStore
 
     /**
      * Remove pet items from the petsForSale list
+     * Changes: Added a conditional for instances of Bird
      * @param soldPet the type of {@link Pet} that will be sold
      * @return {@link Pet} that was sold
      * @throws DuplicatePetStoreRecordException if the pet store record is duplicated
@@ -111,6 +113,7 @@ public class PetStore
 
     /**
      * Remove the Pet from the pet store by id and type of pet
+     * Changes: Added support for BIRD petType
      * @param petType the type of pet
      * @param petStoreId the pet store id
      */
@@ -187,6 +190,7 @@ public class PetStore
     }
 
     /**
+     * New Method!
      * Identify the bird which was sold from the inventory list
      * @param soldBird the {@link Bird} that will be sold
      * @return the {@link Bird} that was sold
